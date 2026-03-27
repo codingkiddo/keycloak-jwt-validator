@@ -1,0 +1,21 @@
+spring:
+  ssl:
+    bundle:
+      jks:
+        keycloak-jwks:
+          truststore:
+            location: "file:/Users/vinodkumar/Documents/Technologies/Keycloak/keycloak-multi-env/truststore.jks"
+            password: "changeit"
+
+app:
+  security:
+    accepted-issuers:
+      - https://auth-dev.local/realms/platform
+      - https://auth-qa.local/realms/platform
+      - https://auth-prod.local/realms/platform
+    jwks-cache-ttl: 15m
+    connect-timeout: 15s
+    read-timeout: 30s
+
+server:
+  port: 8080
